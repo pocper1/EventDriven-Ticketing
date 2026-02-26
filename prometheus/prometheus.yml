@@ -1,0 +1,16 @@
+global:
+  scrape_interval: 5s
+  evaluation_interval: 5s
+
+scrape_configs:
+  # FastAPI 指標 (port 8001)
+  - job_name: 'ticket-api'
+    static_configs:
+      - targets: ['api:8001']
+    metrics_path: /metrics
+
+  # Consumer 指標 (port 8002)
+  - job_name: 'ticket-consumer'
+    static_configs:
+      - targets: ['consumer:8002']
+    metrics_path: /metrics
